@@ -1,0 +1,414 @@
+/* Decisions and evidence stay on separate surfaces. */
+#dock19 {
+  display: none;
+}
+#workbar button {
+  white-space: nowrap;
+}
+#count19,
+#slice19,
+.front19 h1 span {
+  background: var(--forest);
+  color: white;
+}
+#start .inside {
+  padding-block: 24px;
+}
+#start .folio {
+  margin-bottom: 13px;
+}
+.front19 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 155px;
+  align-items: center;
+  gap: 22px;
+}
+.front19 h1 {
+  font-size: 45px;
+  letter-spacing: 0.01em;
+  margin: 6px 0;
+  line-height: 1.35;
+}
+.front19 h1 span {
+  font: 600 15px/1.35 system-ui;
+  vertical-align: middle;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+.front19 h2 {
+  font: 600 clamp(18px, 1.45vw, 24px)/1.42 system-ui;
+  margin: 4px 0;
+}
+.front19 .pic img {
+  height: 135px;
+  width: 100%;
+  object-fit: contain;
+}
+.front19 figure,
+.pin19 figure {
+  margin: 0;
+}
+.front19 figcaption,
+.pin19 figcaption {
+  display: none;
+}
+.fact19 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  background: var(--mint);
+  margin: 16px 0;
+  padding: 13px 17px;
+  border-radius: 8px;
+}
+.fact19 small {
+  color: var(--jade);
+  letter-spacing: 0.1em;
+  display: block;
+}
+.fact19 b,
+.short19,
+.warn19,
+#pinGrid td {
+  font-size: 14px;
+}
+#start .twins {
+  margin: 14px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+.short19 {
+  line-height: 1.85;
+  padding-left: 14px;
+  border-left: 3px solid var(--jade);
+}
+.short19:last-child {
+  border-color: var(--red);
+}
+.short19:last-child b {
+  color: var(--red);
+}
+.warn19 {
+  background: #fff4e3;
+  padding: 10px 15px;
+  border-radius: 6px;
+}
+#start .actions {
+  margin: 12px 0 0;
+}
+.lamp {
+  white-space: nowrap;
+}
+.lamp:before {
+  content: '●';
+  font-size: 11px;
+  margin-right: 6px;
+}
+.level1 {
+  color: var(--jade);
+}
+.level2 {
+  color: #875a0b;
+}
+.level3 {
+  color: var(--red);
+}
+#desk19 {
+  width: min(94vw, 730px);
+  height: min(90vh, 920px);
+}
+#desk19 .bar {
+  flex-shrink: 0;
+}
+#desk19 h3 {
+  margin: 18px 0 10px;
+}
+#desk19 textarea {
+  font: inherit;
+  color: inherit;
+  width: 100%;
+  height: 96px;
+  padding: 12px;
+  border: 1px solid var(--edge);
+}
+.inputs19,
+.tones19 {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.inputs19 label {
+  font-size: 13px;
+}
+.inputs19 input,
+.calc18 select,
+#task19 input,
+#task19 select {
+  width: 100%;
+  min-width: 0;
+}
+.calc18 select {
+  margin: 10px 0;
+}
+.calc18 fieldset {
+  min-width: 0;
+}
+#pinBar label {
+  display: inline-block;
+  padding: 8px 13px 8px 0;
+}
+.pin19 {
+  min-width: 820px;
+  table-layout: fixed;
+}
+.pin19 td:first-child,
+.pin19 th:first-child {
+  width: 94px;
+}
+.pin19 :is(th, td):nth-child(2) {
+  width: 158px;
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: #e2f1e9;
+  color: #103f39;
+  box-shadow: 1px 0 0 var(--edge);
+}
+.pin19 .pic img {
+  height: 84px;
+  object-fit: contain;
+}
+#task19 {
+  margin-top: 20px;
+}
+#task19 td {
+  padding: 7px;
+}
+#task19 table {
+  min-width: 800px;
+}
+#now19,
+#active19 {
+  color: var(--jade);
+  font-weight: 600;
+}
+.lane19 {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr 1.35fr;
+  gap: 18px;
+  align-items: center;
+  border-top: 1px solid var(--edge);
+  padding: 14px 0;
+}
+.lane19 .tiny {
+  text-align: right;
+}
+.lane19 .meter {
+  width: 100%;
+}
+.tone19 > div {
+  margin-block: 9px;
+  height: 8px;
+  background: var(--mint);
+}
+.tone19 i {
+  display: block;
+  height: 100%;
+  background: var(--jade);
+}
+.tone1 i {
+  background: var(--red);
+}
+.co19 td {
+  padding: 4px;
+}
+.cross19 {
+  text-align: center;
+  padding: 4px;
+}
+.cross19 button {
+  border: 0;
+  background: none;
+}
+.printing #dock19,
+.printing #desk19 {
+  display: none;
+}
+.printing .lane19 {
+  padding: 6px 0;
+}
+.printing .pin19 {
+  min-width: unset;
+}
+.printing #pinGrid td,
+.printing #pinGrid th {
+  font-size: 12px;
+  padding: 5px;
+}
+.printing .co19 button {
+  display: inline;
+  color: var(--forest);
+  padding: 0;
+}
+.printing #start .twins {
+  display: grid;
+}
+@media (max-width: 1410px) {
+  #workbar #desks {
+    display: none;
+  }
+  #workbar #roleMobile {
+    display: inline-block;
+  }
+}
+@media (max-width: 900px) {
+  #slice19,
+  #resume {
+    display: none;
+  }
+}
+@media screen and (max-width: 720px) {
+  body:not(.printing) #dock19 {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 6;
+    background: #fff;
+    border-top: 1px solid var(--edge);
+    padding: 6px 8px calc(env(safe-area-inset-bottom) + 6px);
+    gap: 4px;
+  }
+  #dock19 button {
+    font-size: 13px;
+    flex: 1;
+    padding: 8px 2px;
+    white-space: nowrap;
+  }
+  #dock19 button:first-child {
+    background: var(--forest);
+    color: white;
+    flex: 1.4;
+  }
+  #report {
+    padding-bottom: 82px;
+  }
+  #workbar {
+    padding-inline: 6px;
+    gap: 4px;
+    overflow-x: auto;
+  }
+  #workbar #roleMobile {
+    max-width: 24%;
+    font-size: 12px;
+    padding: 5px;
+  }
+  #workbar button {
+    font-size: 12px;
+    padding: 5px 6px;
+    flex-shrink: 0;
+  }
+  #workbar #compare {
+    max-width: 24%;
+    flex-shrink: 1;
+  }
+  #start .inside {
+    padding: 15px;
+  }
+  #start .folio {
+    gap: 5px;
+  }
+  .front19 {
+    grid-template-columns: 1fr 74px;
+    gap: 5px;
+  }
+  .front19 .pic img {
+    height: 76px;
+  }
+  .front19 h1 {
+    font-size: 26px;
+  }
+  .front19 h1 span {
+    font-size: 12px;
+    padding: 4px;
+  }
+  .front19 h2 {
+    font-size: 15px;
+  }
+  .fact19,
+  .inputs19,
+  .lane19 {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .fact19 {
+    padding: 11px;
+    margin: 10px 0;
+  }
+  .fact19 small {
+    display: inline-block;
+    margin-right: 8px;
+  }
+  .short19,
+  .fact19 b,
+  .warn19 {
+    font-size: 12px;
+  }
+  #start .twins {
+    gap: 6px;
+    margin: 10px 0;
+  }
+  .short19 {
+    line-height: 1.55;
+    padding-left: 6px;
+  }
+  .short19 small {
+    display: none;
+  }
+  #start .actions {
+    gap: 5px;
+  }
+  #task19 table {
+    min-width: 0;
+  }
+  .pin19 {
+    min-width: 645px;
+  }
+  .pin19 :is(th, td):nth-child(2) {
+    width: 100px;
+  }
+  .co19,
+  .heatmap {
+    table-layout: fixed;
+    width: max-content;
+    min-width: 100%;
+  }
+  :is(.co19, .heatmap) :is(td, th) {
+    width: 100px;
+    min-width: 82px;
+    max-width: 115px;
+  }
+  :is(.co19, .heatmap) :is(td, th):first-child {
+    position: sticky;
+    left: 0;
+    background: #edf5f1;
+    color: var(--forest);
+    z-index: 1;
+  }
+  .scopeBody {
+    padding: 15px;
+  }
+}
+.printing #sequence td,
+.printing #sequence th {
+  padding: 5px 9px;
+}
+#slice19:hover,
+#count19:hover {
+  background: #166450;
+}
+body:not(.printing) #count19 {
+  min-width: 4em;
+}

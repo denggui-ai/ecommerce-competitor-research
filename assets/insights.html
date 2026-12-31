@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';base-uri 'none';object-src 'none';img-src data:;font-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';connect-src 'none';form-action 'none'">
+<meta name="referrer" content="no-referrer"><title><!--title--></title>
+<style>/*style*/</style></head>
+<body>
+<aside id="side"><a class="logo" href="#start">品类研究 <small>V2.0.5</small></a><nav id="toc"></nav><div id="meta"></div></aside>
+<div id="top"><button id="menu">☰　目录</button><strong id="current"></strong><span id="num"></span>
+<div id="tools"><button data-lib="market">搜索样本</button><button data-lib="sku">规格</button><button data-lib="reviews">评价</button><button data-lib="image">原图</button><button id="print">打印</button></div><i id="progress"></i></div>
+<div id="workbar"></div><main id="report"><noscript>请在启用 JavaScript 的浏览器中打开这份离线报告。</noscript></main>
+<dialog id="scopePanel"></dialog><dialog id="lib"><div class="bar"><strong id="lt"></strong><button aria-label="关闭证据" data-close="lib">×</button></div>
+<div id="filters"><select id="brand" aria-label="商品"></select><select id="condition" aria-label="条件"></select><input type="search" id="filter" placeholder="搜编号、规格或关键词" maxlength="100" aria-label="关键词"><button id="reset">清除</button></div>
+<div id="amount"></div><div id="rows"></div></dialog>
+<dialog id="zoom"><div class="bar"><strong id="photoid"></strong><button aria-label="关闭原图" data-close="zoom">×</button></div>
+<div id="viewer"><img id="full" alt="原图"></div><div class="switch"><button id="prev">← 上一张</button><button id="actual">原始尺寸</button><button id="next">下一张 →</button></div></dialog>
+<script type="application/json" id="archive"><!--data--></script>
+<script>/*script*/</script></body></html>

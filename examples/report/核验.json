@@ -1,0 +1,29 @@
+{
+  "version": "1.7",
+  "patch": "2.0.5",
+  "snapshot": "292628e102bf6d6103d3e3646b08e8574da8f13c9551099324d729ca5d2480d9",
+  "market": 9,
+  "products": 3,
+  "selectedProducts": 3,
+  "prices": {
+    "选中价": 6,
+    "标价": 0,
+    "排除": 0,
+    "待核": 0
+  },
+  "reviews": 15,
+  "included": 14,
+  "excluded": 1,
+  "sameWindow": 4,
+  "includedWindow": 12,
+  "sameText": 1,
+  "main": 3,
+  "detail": 6,
+  "imageClasses": 6,
+  "changes": 0,
+  "checkpoint": {},
+  "files": {
+    "深度竞品分析.html": "1f938ad89d54c53eda2ad8083c771673adc84849a693ffa42e77f94fdec0bcf3",
+    "分析底表.xlsx": "6aa396268cdf9ce9d9010952ddfc38ebc5a23a47346a13637c51d5e68be5e05b"
+  }
+}

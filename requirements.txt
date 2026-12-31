@@ -1,0 +1,4 @@
+# Offline HTML and Excel reports, Python 3.10+
+Pillow
+openpyxl
+XlsxWriter

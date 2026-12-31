@@ -1,0 +1,119 @@
+{
+  "query": "桌面文件收纳（合成演示）",
+  "at": "虚构搜索样本 · 仅演示统计方法",
+  "bands": [
+    "低于 15",
+    "15 至不足 25",
+    "25 及以上"
+  ],
+  "rows": [
+    {
+      "n": 1,
+      "id": "101",
+      "title": "A4 开口平铺文件盘",
+      "shop": "虚构样本店 01",
+      "tag": "展示价",
+      "band": "15 至不足 25",
+      "price": 16,
+      "source": "synthetic",
+      "pay": "未模拟",
+      "lower": null
+    },
+    {
+      "n": 2,
+      "id": "102",
+      "title": "可叠放文件盘 单层起",
+      "shop": "虚构样本店 02",
+      "tag": "起价",
+      "band": "15 至不足 25",
+      "price": 18,
+      "source": "synthetic",
+      "pay": "未模拟",
+      "lower": null
+    },
+    {
+      "n": 3,
+      "id": "104",
+      "title": "小号票据盘",
+      "shop": "虚构样本店 04",
+      "tag": "首单价",
+      "band": "低于 15",
+      "price": 9,
+      "source": "synthetic",
+      "pay": "未模拟",
+      "lower": null
+    },
+    {
+      "n": 4,
+      "id": "105",
+      "title": "扁平资料托盘",
+      "shop": "虚构样本店 05",
+      "tag": "展示价",
+      "band": "低于 15",
+      "price": 12,
+      "source": "simba.example.invalid",
+      "pay": "未模拟",
+      "lower": null
+    },
+    {
+      "n": 5,
+      "id": "103",
+      "title": "窄款三格立式文件架",
+      "shop": "虚构样本店 03",
+      "tag": "展示价",
+      "band": "15 至不足 25",
+      "price": 24,
+      "source": "synthetic",
+      "pay": "未模拟",
+      "lower": null
+    },
+    {
+      "n": 6,
+      "id": "106",
+      "title": "带盖文件盒",
+      "shop": "虚构样本店 06",
+      "tag": "展示价",
+      "band": "15 至不足 25",
+      "price": 20,
+      "source": "synthetic",
+      "pay": "未模拟",
+      "lower": null
+    },
+    {
+      "n": 7,
+      "id": "107",
+      "title": "可调宽度文件架",
+      "shop": "虚构样本店 07",
+      "tag": "展示价",
+      "band": "25 及以上",
+      "price": 28,
+      "source": "synthetic",
+      "pay": "未模拟",
+      "lower": null
+    },
+    {
+      "n": 8,
+      "id": "108",
+      "title": "可调宽度文件架",
+      "shop": "虚构样本店 08",
+      "tag": "展示价",
+      "band": "25 及以上",
+      "price": 32,
+      "source": "synthetic",
+      "pay": "未模拟",
+      "lower": null
+    },
+    {
+      "n": 9,
+      "id": "109",
+      "title": "四层抽拉文件柜",
+      "shop": "虚构样本店 09",
+      "tag": "展示价",
+      "band": "25 及以上",
+      "price": 42,
+      "source": "synthetic",
+      "pay": "未模拟",
+      "lower": null
+    }
+  ]
+}

@@ -1,0 +1,310 @@
+/* Operational dashboard */
+.stats20,
+.pair20 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 10px 0;
+}
+.stats20 > div {
+  border-top: 1px solid var(--edge);
+  padding-top: 5px;
+  color: var(--forest);
+  font-size: 13px;
+}
+.stats20 b {
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+  margin-right: 5px;
+}
+.pair20 {
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+#status20,
+#out20:not(:empty) {
+  background: #eef4ee;
+  border-left: 3px solid #277363;
+  padding: 12px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.import20 {
+  font-weight: 650;
+  color: var(--forest);
+}
+.import20 input {
+  padding: 6px;
+  max-width: 100%;
+}
+.picker20 {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 9px 0;
+}
+.picker20 label {
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1 1 240px;
+}
+.picker20 select {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.m20 td.unknown20 {
+  color: #716858;
+  background: #f7f4ed;
+}
+.m20 .diff20 td:first-child {
+  border-left: 3px solid #ca8840;
+}
+.m20 td {
+  overflow-wrap: anywhere;
+}
+.bar20 {
+  display: grid;
+  grid-template-columns: 135px minmax(0, 1fr) 85px 60px;
+  align-items: center;
+  gap: 15px;
+  min-height: 37px;
+  font-size: 14px;
+}
+.bar20 em,
+.cash20 strong {
+  text-align: right;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}
+.bar20 i,
+.bar20 i b {
+  display: block;
+  height: 13px;
+  border-radius: 3px;
+  background: #ebece4;
+}
+.bar20 i b {
+  background: #b86545;
+}
+.cash20 {
+  grid-template-columns: 86px minmax(0, 1fr) 90px;
+  gap: 8px;
+}
+.zone20 {
+  display: block;
+  padding: 6px;
+  border-radius: 5px;
+  font-size: 13px;
+}
+.win20 {
+  background: #d1ebe1;
+  color: #114c3f;
+}
+.miss20,
+.high20 {
+  background: #fbe6d8;
+  color: #954127;
+}
+.high20 {
+  padding: 3px;
+}
+.money20 td {
+  padding: 3px;
+}
+.plane20 {
+  border: 1px solid var(--edge);
+  background: #f7f8f4;
+  padding: 10px 30px 6px 12px;
+  margin: 12px 0;
+}
+.plane20 > div {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  align-items: center;
+  font-size: 13px;
+}
+.plane20 > div > div {
+  position: relative;
+  border-bottom: 1px dashed #becdc6;
+  background: repeating-linear-gradient(to right, #cfddd5 0 1px, transparent 1px 25%);
+}
+.plane20 button {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  color: white;
+  background: var(--forest);
+  font-size: 12px;
+  border-radius: 18px;
+  padding: 4px 7px;
+}
+.plane20 p {
+  font-size: 12px;
+  text-align: center;
+  margin: 6px 0 0;
+}
+.printing .stats20 {
+  margin: 5px 0;
+}
+.printing .m20 {
+  min-width: 0;
+  width: 100%;
+}
+.printing .m20 :is(td, th) {
+  font-size: 13px;
+  padding: 6px 8px;
+}
+.printing #beside .pin19 .pic img {
+  height: 60px;
+}
+.printing #metrics19 .link {
+  display: none;
+}
+@media screen and (max-width: 1250px) {
+  body:not(.printing) #desks {
+    display: none;
+  }
+  body:not(.printing) #roleMobile {
+    display: inline-block;
+  }
+}
+@media screen and (max-width: 720px) {
+  .pair20 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stats20 {
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 9px;
+  }
+  .stats20 > div {
+    font-size: 11px;
+  }
+  .stats20 b {
+    font-size: 13px;
+  }
+  .bar20 {
+    grid-template-columns: 75px minmax(0, 1fr) 54px 43px;
+    gap: 5px;
+    font-size: 12px;
+  }
+  .bar20 button {
+    font-size: 11px;
+    padding: 3px;
+  }
+  .cash20 {
+    grid-template-columns: 70px minmax(0, 1fr) 72px;
+  }
+  .plane20 {
+    overflow: auto;
+    padding-right: 0;
+  }
+  .plane20 > div {
+    min-width: 700px;
+    padding-right: 55px;
+  }
+  .plane20 p {
+    width: 650px;
+  }
+  body:not(.printing) table.m20,
+  body:not(.printing) table.m20 :is(tbody, tr, td) {
+    display: block;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    position: static !important;
+    box-shadow: none !important;
+    white-space: normal !important;
+    box-sizing: border-box;
+  }
+  body:not(.printing) table.m20 thead {
+    display: none;
+  }
+  body:not(.printing) table.m20 tr {
+    border: 1px solid var(--edge);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 10px 0;
+  }
+  body:not(.printing) table.m20 tr td {
+    display: grid;
+    grid-template-columns: minmax(76px, 32%) minmax(0, 1fr);
+    gap: 3px 9px;
+    overflow-wrap: anywhere;
+    padding: 9px;
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: left;
+  }
+  body:not(.printing) table.m20 td::before {
+    content: attr(data-label);
+    grid-column: 1;
+    grid-row: 1/6;
+    font-size: 11px;
+    color: #4b645e;
+    line-height: 1.55;
+  }
+  body:not(.printing) table.m20 td:first-child {
+    background: #e7eee7;
+    font-weight: 700;
+  }
+  body:not(.printing) table.m20 td > * {
+    grid-column: 2;
+  }
+  body:not(.printing) table.m20 td br {
+    display: none;
+  }
+  body:not(.printing) table.m20 td button {
+    width: fit-content;
+  }
+  body:not(.printing) :is(.co19, .heatmap) :is(th, td):first-child {
+    position: static;
+  }
+  body:not(.printing) table.m20 td b {
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* A cash-flow panel shares a row with the sensitivity table. */
+#econ20 .pair20 {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+#econ20 .money20 {
+  min-width: 0;
+  width: 100%;
+  table-layout: fixed;
+}
+#econ20 .money20 th,
+#econ20 .money20 td {
+  width: 25%;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+#econ20 .money20 th {
+  font-size: 13px;
+  padding: 8px 4px;
+}
+#econ20 .zone20 {
+  padding: 7px 4px;
+  line-height: 1.3;
+}
+@media (max-width: 1050px) {
+  #econ20 .pair20 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #econ20 .money20 th,
+  #econ20 .money20 td,
+  #econ20 .zone20 {
+    font-size: 12px;
+  }
+}
+@media (max-width: 500px) {
+  #econ20 .money20 th,
+  #econ20 .money20 td,
+  #econ20 .zone20 {
+    font-size: 11px;
+    padding: 5px 2px;
+  }
+}

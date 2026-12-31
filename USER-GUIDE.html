@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>电商竞品调研 · 使用与依赖</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#143732;background:#f6f5ee;font:16px/1.75 system-ui,-apple-system,"PingFang SC",sans-serif;overflow-wrap:anywhere}
+main,header,footer{margin:auto;width:min(100% - 40px,980px)}header,footer,nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+header,footer{padding:21px 0;color:#415c57;font-size:14px}nav{gap:20px}a{color:#095d50;text-underline-offset:4px;text-decoration-thickness:1px}
+a:focus-visible{outline:3px solid #ad492c;outline-offset:4px}header strong{letter-spacing:.09em;color:#113d36}
+section{border-top:1px solid #bcccc5;padding:28px 0}h1,h2,h3,p,ul{margin:0 0 13px}h1{font:700 clamp(34px,5vw,55px)/1.25 "Songti SC",serif;letter-spacing:.02em}h2{font-size:23px}h3{font-size:17px}ul{padding-left:21px}li+li{margin-top:.45em}
+.lead{display:grid;grid-template-columns:1.25fr 1fr;gap:32px;align-items:center}.lead img{display:block;width:100%;border-radius:8px}
+.tag{color:#8b3e28;letter-spacing:.1em;font-size:13px;font-weight:700}.go{display:inline-block;border-radius:5px;background:#103f39;color:white;text-decoration:none;font-weight:650;padding:10px 18px;margin:8px 16px 8px 0}
+.hint,small{color:#455d57;font-size:14px}code,pre{font:14px/1.65 ui-monospace,Menlo,monospace}code{background:#e4e9df;padding:.1em .24em;border-radius:3px}
+pre{background:#133d37;color:#f6faf4;padding:16px;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere}
+dl{margin:0}dl div{display:grid;grid-template-columns:163px auto;gap:16px;padding:14px 0;border-top:1px solid #d7dfd5}dt{font-weight:650}dd{margin:0}
+footer{border-top:1px solid #bcccc5}.number{margin-right:12px;color:#8b3e28;font-size:14px;vertical-align:middle}
+@media(max-width:660px){.lead,dl div{grid-template-columns:1fr;gap:6px}.lead img{max-width:320px;margin:12px auto 0}nav{gap:15px}section{padding:22px 0}}
+@media print{body{background:white;font-size:11pt}header nav,footer a,.go{display:none}section{padding:10px 0}pre{color:#111;background:#eee}pre,dl div,h2{break-inside:avoid}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<header id="top"><strong>电商竞品调研　/　V2.0.5</strong><nav aria-label="本页导航"><a href="#environment">依赖</a><a href="#ego">只用 EGO</a><a href="#build">重建演示</a><a href="#install">安装</a><a href="#data">数据边界</a></nav></header>
+<main>
+<section class="lead" aria-labelledby="title">
+<div><p class="tag">使用与依赖　 /　 合成演示</p><h1 id="title">同样 28 元，<br>桌面能省多少？</h1>
+<p>为选品、运营和设计人员制作的 Codex Skill。把规格、价格、原图和评价放在一起，逐项核对选款理由。</p>
+<p><a class="go" href="examples/report/深度竞品分析.html">打开交互报告 ↗</a><a href="examples/report/分析底表.xlsx" download>获取分析底表</a></p>
+<p class="hint">依次点首页的 B1、A2 和 B-D01。每次查看后关闭弹窗。价格相同的两个方案，一个底面为 825 cm²，另一个并排需要 1,650 cm²。全部资料均为虚构。</p></div>
+<img src="examples/archive/B-102/主图/B-M01.png" width="960" height="810" style="height:auto" alt="虚构双层盘的结构示意。底面宽 25 厘米，深 33 厘米。">
+</section>
+<section id="environment"><h2><span class="number">01</span>按用途准备环境</h2>
+<dl>
+<div><dt>看现成示例</dt><dd>下载整个目录，保留相对位置。用支持 JavaScript 的桌面或手机浏览器打开 HTML。无需账户、Python 或扩展。示例目录随源码提供，合计约 1.4 MB。</dd></div>
+<div><dt>生成离线报告</dt><dd>需要 Python 3.10+、支持 WebP 的 Pillow、openpyxl、XlsxWriter。示例使用 macOS 和 Python 3.12。虚拟环境额外占用磁盘，首次安装时间取决于网络。部分归档命令使用 Unix 文件锁，原生 Windows 全流程未验证。</dd></div>
+<div><dt>在 Codex 中分析</dt><dd>使用支持 Skills 的 Codex 客户端和可用账户。客户端版本下限未经验证。模型请求可能产生费用。请先确认资料获准交给所用模型处理。</dd></div>
+<div><dt>只用 EGO 在线调研</dt><dd>在 Codex 和报告所需的 Python 环境之外，另行安装 <a href="https://lite.ego.app/">EGO Lite</a> 并完成首次设置。需能运行 <code>ego-browser</code> 命令并访问获准调研的商品页。登录和验证由本人处理。<a href="#ego">查看操作步骤</a></dd></div>
+<div><dt>默认的详情采集方式</dt><dd>未指定来源时，淘宝、天猫搜索用 EGO，详情默认用 <a href="references/shopprism.md">ShopPrism 限权版</a>。这条路线需要限权版 1.30.0、配套校验清单及 macOS ARM 专用 Chrome。通用扩展不能代替限权版。仓库不附浏览器、扩展、清单或账号。</dd></div>
+<div><dt>按需附加</dt><dd>基础 PDF 另需 ReportLab、pypdf 与中文字体。交互报告转 PDF 另需 Node.js、Playwright、Chromium 和 pypdf。经营或新品工作簿还依赖兼容的 Node.js 运行环境和 <code>@oai/artifact-tool</code>。本示例不需要这些组件。</dd></div>
+</dl>
+</section>
+<section id="build"><h2><span class="number">02</span>从合成归档重建报告</h2>
+<p>在开源目录打开终端。以下命令只在临时目录创建独立环境和结果。安装包来自你的 Python 包源。若当前 Python 已有依赖，执行第一行后设置 <code>PY=python3</code>，再执行最后两行。</p>
+<pre aria-label="macOS 终端重建命令">WORK="$(mktemp -d)"
+python3 -m venv "$WORK/venv"
+PY="$WORK/venv/bin/python"
+"$PY" -m pip install -r requirements.txt
+"$PY" -B scripts/insights.py build examples/archive examples/plan.json "$WORK/report"
+printf '%s\n' "$WORK/report/深度竞品分析.html"</pre>
+<p>预期得到 HTML、Excel 和核验摘要。页面应显示 9 条搜索样本、3 款商品和 14 / 15 条评价。报告可查看 6 个规格及 9 张图。若输出路径已经存在，改用空闲的新路径。出现快照不一致时，请核对归档与分析稿是否成对，勿改写摘要。</p>
+<p>普通表格可先核对来源。重建完整报告需要商品归档和对应分析稿，单独一张表缺少这些证据。使用自己的商品数据前，先检查图文授权及原始选项。</p>
+</section>
+<section id="install"><h2><span class="number">03</span>选择是否安装到 Codex</h2>
+<p>仅查看示例或运行上面的命令无需安装 Skill。想长期使用时，在 <a href="https://developers.openai.com/codex/skills/">Codex 个人技能目录</a> <code>~/.agents/skills/</code> 下建立 <code>ecommerce-competitor-research</code> 文件夹，复制以下五项并保持结构。</p>
+<pre>ecommerce-competitor-research/
+  SKILL.md
+  agents/
+  assets/
+  references/
+  scripts/</pre>
+<p>先检查个人与项目技能列表。已有同名版本时，保留原件或先在技能目录外备份，不要并存两份。新会话中查看技能列表，必要时重启客户端。将开源目录设为工作目录，可尝试以下请求。</p>
+<p><strong>示例请求</strong>　使用 <code>$ecommerce-competitor-research</code> 离线阅读 examples/archive 和 examples/plan.json，对比 A2 和 B1。用一个图号和一条评价解释何时应该放弃双层方案。不要联网或写文件。</p>
+<p>识别到技能只说明入口可见。升级前保留旧目录，需要回退时恢复旧副本。卸载只移走自己安装的技能目录，输出和虚拟环境会保留，按需单独清理。</p>
+<h3 id="ego">只用 EGO 搜索和采集五款商品</h3>
+<p>在下载的源码目录运行以下两条命令。第一条应显示 EGO 操作指南，第二条的 <code>cli_found</code> 表示检测到命令。若命令不可用，先检查 EGO Lite 的安装和首次设置。开始调研时还要确认浏览器连接成功、目标页可读。</p>
+<pre aria-label="检查 EGO 环境">ego-browser skill
+python3 -B scripts/ego.py probe</pre>
+<p>用 Codex 打开源码目录，替换品类后发送下面的请求。明确指定 EGO 后，无需安装 ShopPrism。</p>
+<p><strong>在线请求</strong>　请按本目录的 SKILL.md 调研淘宝上的桌面文件盘。只用 EGO 搜索和整款采集，不用 ShopPrism。从市场初筛中选出 5 款有代表性的商品，按标准模式采集主图、详情图和可见评价，核对代表规格的选中价。把完整的 HTML 报告、Excel 底表和证据保存在仓库外的私有目录，说明缺口和人工介入。遇到登录拦截、验证或访问被拒时停下并保留断点，不重试。</p>
+<p>标准模式默认每款最多核对 3 个代表规格，读取最多 40 条可见评价。选中价是页面当时显示的金额，结算价可能不同。遇到登录或验证时，等本人在原窗口处理并确认后，才从原任务接回。请求被拒或限流时停止，不切换工具重试。已有暂停任务请沿用原来源。</p>
+<p class="hint">自行运行脚本时，用 <code>scripts/sources.py</code> 选择详情来源需显式传入 <code>--task detail --source ego</code>。这个步骤只检查来源。<a href="references/collect.md">查看 EGO 采集与接回步骤</a></p>
+<h3 id="limits">一次五款实测的限制</h3>
+<p>本次在已配置的 macOS 环境完成，使用 EGO Lite 0.6.6.32、ego-browser 2.3.1 和 Python 3.12.16。这些是实测版本，未验证最低版本或全新电脑安装。</p>
+<ul>
+<li>初始标签页被其他扩展占用，操作者用临时指令在同一任务空间打开空白页。搜索遇到验证后暂停，待用户确认再接回。</li>
+<li>两款商品的规格被底栏遮挡，操作者用临时脚本将选项滚到可见位置。另一款的部分规格不可选，检查后只核了可选规格。</li>
+<li>15 条选中价中，12 条可以直接导入。另 3 条含“平台加补后”，实测用临时脚本在独立副本中统一价签前缀后才导入。请对照原始价签、规格和核价时间，无法确认的保留为待核。</li>
+<li>Codex 负责选款、读图、评价归类和撰写分析稿。实测另用本地临时脚本拼图、整理输入和核对底表。仓库只附合成演示，未包含实测资料或临时脚本。</li>
+</ul>
+</section>
+<section id="data"><h2><span class="number">04</span>保护真实资料</h2>
+<ul>
+<li>演示脚本本地读取 JSON 和示意图，无需网站凭据，不带遥测。通过 Codex 提问时，输入和所读资料可能发送到模型服务。在线工作还涉及商品站点和图片服务，各自的权限与费用另行确认。</li>
+<li>归档默认位于用户主目录的“电商工作流”下，另可用 <code>--base</code> 指定私有位置。把真实数据、导出、登录资料和缓存保留在仓库外。报告内嵌图片和评价，转发前再次检查授权与隐私。</li>
+<li>遇到验证或请求被拒立即停。不要在命令、表格或反馈中放入密码、Cookie 或令牌。如已泄露，先向服务方撤销或轮换。</li>
+<li>本地预览尚无公开支持渠道。反馈只需系统、Python 和依赖版本及脱敏报错。不要附账号、订单、用户目录、原始评论或截图中的个人信息。</li>
+</ul></section>
+</main>
+<footer><span>ecommerce-competitor-research　·　MIT</span><a href="#top">返回顶部 ↑</a></footer></body>
+</html>
