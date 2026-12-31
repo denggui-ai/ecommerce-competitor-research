@@ -61,6 +61,15 @@ python3 -B scripts/ego.py next "$RUN" | ego-browser nodejs
 - 若报错、页面改变或空间被关闭，先停止并查当前空间状态。仅当原空间确实已关闭、已获用户明确续采授权且没有未解决的站点拦截时，按 EGO 指南重建同名空间，访问原商品并核对 ID 后继续。禁止切换工具或空间规避验证。不要把当前访问异常记成无评价。
 - 断点长期保存时，使用阶段交付归档的 `02-复算材料/批次/采集/原运行目录名`。复制到独立可写的私有父目录，保持原运行目录名以匹配任务空间，切勿就地修改归档。用户只查进度时仅读取 status，不接管 EGO。
 
+### 核价时规格被底栏挡住
+
+先停止点选，用 `python3 -B scripts/progress.py status "$RUN"` 查原断点。`inspect_current_page` 只说明需要检查页面。遇到登录、验证、拒绝访问、限流、用户接管或原因不明时，按[暂停规则](fields.md#采集和暂停)停止联网，不能用下面的命令试探。
+
+1. **确认断点。** 仅适用于 EGO 整款采集，`event` 为 `stage=sku`、`status=failed`、`reason=inspect_current_page`。确认 `next` 指向原商品且该款 `inspect` 为空。禁选、缺货或无法核对商品时停下，保留缺口。
+2. **露出选项。** 确认原商品页正常、目标规格可选且只被固定底栏挡住后，按 EGO 指南用 `task.handOff()` 交还原页并结束本轮。请用户把目标滚到页面中央，保留原标签页。收到明确接回确认后，才用 `takeOverTaskSpace` 接回原空间。核对工作页、商品 ID 和选项，仍被遮挡或页面变化就停。
+3. **只读检查原页。** 运行 `python3 -B scripts/ego.py next "$RUN" --check-only | ego-browser nodejs`。手动交还页面不会改变本地的 `failed` 断点，此处不加 `--resume-confirmed`。检查成功且状态为 `checked` 才继续。
+4. **沿用原选择。** 核对并保留 `sku-progress.json` 中的商品、选项顺序和已核标签。默认标准模式运行 `python3 -B scripts/ego.py next "$RUN" | ego-browser nodejs`，脚本会复用已核项。若还没有进度文件，沿用原来的 `--pick`（如有）。自定义模式和采样上限保持不变。不要用 `--retry-stage sku` 重采。核对 `skus.json` 中的选中项、价签和核价时间，仍未核实的留待核。
+
 ## 采样约定和局限
 
 每款在 `RUN/商品ID` 内。优先使用当前主图和已加载图片，缺图才悬停或单独读取。相同资源与尺寸复用内容并保留原图序。images-progress.json、sku-progress.json、reviews-progress.json 分别保留阶段内结果。检查点不代表该阶段已完成。`meta.json` 对应标题、链接、商家、参数、可选项、图序和来源，`m1`、`d1` 等为原始图像字节。只取当前商品轮播和图文详情中属于该页的图片，不含推荐区。先读页面已加载的所选图片，需要时才从同一页面读取所示商品图。检查懒加载占位、缩略图、重复视频封面、尺寸与最后一屏。详情中的活动和规则页保留位置，分析时单列。

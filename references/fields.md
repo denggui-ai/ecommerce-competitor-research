@@ -29,7 +29,7 @@ PY="$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/py
 - **单款缺口。** 无保护断点且能确认仅本款缺字段时，保留有效资料，单列缺项，其余款按授权继续。确需后置整款时，下架或失效用 `python3 -B scripts/extension_event.py "$RUN" "$ID" item_unavailable --same-page-readable`，仅本款模块或导出失败用 `export_failed` 替换 `item_unavailable`。用户明确指定后补才用 `user_order` 并加 `--user-confirmed`。均须原页身份可核，只记入事件日志，不解除断点、不计完成。
 - **原断点接回。** 经用户确认后，只读核对原 ShopPrism 交还页、同一商品 ID 和原受阻操作。确认拦截已消失、环境已恢复，且本次所需区域可读或明确显示该款下架、失效，才执行 `python3 -B scripts/extension_event.py "$RUN" "$ID" restored --user-confirmed --same-page-readable`。不要求无关模块齐全。其他商品成功、离线导入或清单更新均不能解除交还。
 - 保持原编号与顺序，跳过已有资料的款。仅剩 `deferred` 后置款时按 `review_deferred` 复核原因。用户指定后补的款按授权采一次，故障仍在则保留缺口。环境正常时可逐款核价。
-- 原 EGO 断点在 EGO 接回。仅当用户已确认原页面恢复，依照 [EGO 指南](collect.md) 在原空间执行 `python3 -B scripts/ego.py next "$RUN" --resume-confirmed --check-only | ego-browser nodejs`。核对原网址、标题、价格、选项、评价入口且无异常。失败立即停，未经确认不后台轮询。成功后用清单确定这款的下一步。
+- 原 EGO 断点在 EGO 接回。整款核价遇到 `failed` 且原因为 `inspect_current_page` 时，先按[规格遮挡排查](collect.md#核价时规格被底栏挡住)核实原因。只有人工交还（`awaiting_user`）或访问异常（`failed` 且原因为 `access_error`）才用 `--resume-confirmed`。用户确认原商品页恢复后，依照 [EGO 指南](collect.md) 在原空间执行 `python3 -B scripts/ego.py next "$RUN" --resume-confirmed --check-only | ego-browser nodejs`。核对原网址、标题、价格、选项、评价入口且无异常。失败立即停，未经确认不后台轮询。成功后用清单确定这款的下一步。
 
 暂停时注明原目录和断点，保留 RUN、清单、事实输入、同批脱敏资料及 `--input` 顺序，含图片、逐项选中凭据和适用的核价原表。离线直接读。实际续采若仅剩归档，按[恢复步骤](collect.md#只读预览与复用)另建工作副本，不改归档。
 
