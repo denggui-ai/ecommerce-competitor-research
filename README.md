@@ -2,18 +2,48 @@
 
 从一个淘宝品类里筛出 **5 款代表商品**，按规格比价，用买家评价核对图文卖点，判断先拿哪款样品、哪些说法还缺证据。负责人、运营、视觉、产品开发／采购和文案共读一份离线 HTML，点编号就能查原图、价格和评价。
 
-**[下载五岗位版 ZIP（main）](https://github.com/denggui-ai/ecommerce-competitor-research/archive/refs/heads/main.zip)**　含源码、离线示例报告和 Excel 底表。
+**[下载五岗位版 ZIP（main）](https://github.com/denggui-ai/ecommerce-competitor-research/archive/refs/heads/main.zip)**　含源码、文件收纳示例和 Excel 底表。
 
-- **先看效果**　解压后用浏览器打开 `examples/report/深度竞品分析.html`。示例用了 3 款虚构商品。看示例无需登录淘宝，也不用安装 Codex 或 Python。
+- **只看报告**　[无线静音鼠标](#无线静音鼠标) 和 [大容量保温杯](#大容量保温杯) 各有一份可单独下载的五岗位演示。看示例无需登录淘宝，也不用安装 Codex 或 Python。
 - **调研自己的品类**　准备好 Codex、Python 环境和 EGO Lite，复制[只用 EGO 调研淘宝](#只用-ego-调研淘宝)里的请求，换成你的品类。登录和验证由你处理。
 
-也可以在 `main` 分支选 **Code → Download ZIP**。Releases 里的 `v2.0.5` 是初版，不含下图的五岗位视图。
+也可以在 `main` 分支选 **Code → Download ZIP**。Releases 里的 `v2.0.5` 是初版，不含五岗位视图。
 
-[看选款例子](#先看一个例子) · [五个岗位怎么读](#五个岗位共用一份报告) · [调研能力](#调研流程与能力清单) · [在 Codex 中试用](#在-codex-中使用) · [离线复算](#在本机重建报告) · [MIT](LICENSE)
+[随包示例](#随包示例) · [五个岗位怎么读](#五个岗位共用一份报告) · [调研能力](#调研流程与能力清单) · [在 Codex 中试用](#在-codex-中使用) · [离线复算](#在本机重建报告) · [MIT](LICENSE)
+
+## 两个选款案例
+
+下面两个问题来自实际调研，当时做过人工核价，也用过临时脚本整理资料。**原调研规模**列出当时核对的资料量。**公开演示**保留选款问题，用虚构商品、价格、评价和原创示意图重现分析过程。
+
+每个案例 ZIP 都含一份独立的 HTML 报告，内有 15 张模拟搜索卡、5 款商品、25 条模拟评价和 20 张示意图。解压后用浏览器打开，断网也能切换五个岗位、看研究全文、点编号查证据。
+
+### 无线静音鼠标
+
+**搜索起价最低，换到双模充电版还便宜吗？** 在原调研中，按双模充电单鼠重新比价后，另一款的价格更低。打开演示，点 **A1** 和 **A2** 看供电方式，再点「规格比价」对照 **C2**。回到总览，点 **C002** 看为什么不能只写“整机静音”。
+
+原调研规模　48 张搜索卡 · 5 款商品 · 13 组选中价 · 200 条评价 · 145 张商品图
+
+**[下载鼠标案例 ZIP（2.1 MB）](https://raw.githubusercontent.com/denggui-ai/ecommerce-competitor-research/56319bb0483444b5016b6455af033c3ddf03f638/cases/wireless-mouse.zip)**　·　[查看报告大图](https://raw.githubusercontent.com/denggui-ai/ecommerce-competitor-research/56319bb0483444b5016b6455af033c3ddf03f638/cases/wireless-mouse.png)
+
+![无线静音鼠标公开演示。29 元对应电池版，双模充电单鼠需按另一个选项比价。](https://raw.githubusercontent.com/denggui-ai/ecommerce-competitor-research/56319bb0483444b5016b6455af033c3ddf03f638/cases/wireless-mouse.png)
+
+### 大容量保温杯
+
+**同两款壶，从 800 mL 换到 1.5 L，哪款更便宜？** 原调研中，两款壶的价格顺序随容量反转。打开演示，点「规格比价」逐行看差额，再切到「产品开发 / 采购」，看怎样核对杯盖件数、满载握持和倒水后的最后一滴。
+
+原调研规模　48 张搜索卡 · 5 款商品 · 16 组选中价 · 260 条评价 · 146 张商品图
+
+**[下载保温杯案例 ZIP（1.4 MB）](https://raw.githubusercontent.com/denggui-ai/ecommerce-competitor-research/56319bb0483444b5016b6455af033c3ddf03f638/cases/insulated-bottle.zip)**　·　[查看报告大图](https://raw.githubusercontent.com/denggui-ai/ecommerce-competitor-research/56319bb0483444b5016b6455af033c3ddf03f638/cases/insulated-bottle.png)
+
+![大容量保温杯公开演示。提环壶在 800 mL 更便宜，侧把壶在 1.5 L 更便宜。](https://raw.githubusercontent.com/denggui-ai/ecommerce-competitor-research/56319bb0483444b5016b6455af033c3ddf03f638/cases/insulated-bottle.png)
+
+<a id="先看一个例子"></a>
+
+## 随包示例
+
+下载本页顶部的主分支 ZIP，解压后用浏览器打开 `examples/report/深度竞品分析.html`。这份文件收纳示例附有完整的模拟归档和分析稿，可以在本机重建。
 
 ![合成演示首页，双层盘和两只平铺盘同为 28 元，占地相差一半](examples/preview.png)
-
-## 先看一个例子
 
 **同样花 28 元，把待签和已签的文件分开放，选双层盘还是两只平铺盘？**
 
