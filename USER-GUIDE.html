@@ -29,12 +29,13 @@ footer{border-top:1px solid #bcccc5}.number{margin-right:12px;color:#8b3e28;font
 <div><p class="tag">使用与依赖　 /　 合成演示</p><h1 id="title">同样 28 元，<br>桌面能省多少？</h1>
 <p>为选品、运营和设计人员制作的 Codex Skill。把规格、价格、原图和评价放在一起，逐项核对选款理由。</p>
 <p><a class="go" href="examples/report/深度竞品分析.html">打开交互报告 ↗</a><a href="examples/report/分析底表.xlsx" download>获取分析底表</a></p>
+<p><a href="examples/report/电商运营视角竞品调研报告.html">运营报告 · 选哪一款</a>　<a href="examples/report/视觉设计师视角竞品调研报告.html">视觉报告 · 现场拍什么</a></p>
 <p class="hint">依次点首页的 B1、A2 和 B-D01。每次查看后关闭弹窗。价格相同的两个方案，一个底面为 825 cm²，另一个并排需要 1,650 cm²。全部资料均为虚构。</p></div>
 <img src="examples/archive/B-102/主图/B-M01.png" width="960" height="810" style="height:auto" alt="虚构双层盘的结构示意。底面宽 25 厘米，深 33 厘米。">
 </section>
 <section id="environment"><h2><span class="number">01</span>按用途准备环境</h2>
 <dl>
-<div><dt>看现成示例</dt><dd>下载整个目录，保留相对位置。用支持 JavaScript 的桌面或手机浏览器打开 HTML。无需账户、Python 或扩展。示例目录随源码提供，合计约 1.4 MB。</dd></div>
+<div><dt>看现成示例</dt><dd>下载整个目录，保留相对位置。用支持 JavaScript 的桌面或手机浏览器打开 HTML。无需账户、Python 或扩展。示例目录随源码提供，材料均为合成演示。</dd></div>
 <div><dt>生成离线报告</dt><dd>需要 Python 3.10+、支持 WebP 的 Pillow、openpyxl、XlsxWriter。示例使用 macOS 和 Python 3.12。虚拟环境额外占用磁盘，首次安装时间取决于网络。部分归档命令使用 Unix 文件锁，原生 Windows 全流程未验证。</dd></div>
 <div><dt>在 Codex 中分析</dt><dd>使用支持 Skills 的 Codex 客户端和可用账户。客户端版本下限未经验证。模型请求可能产生费用。请先确认资料获准交给所用模型处理。</dd></div>
 <div><dt>只用 EGO 在线调研</dt><dd>在 Codex 和报告所需的 Python 环境之外，另行安装 <a href="https://lite.ego.app/">EGO Lite</a> 并完成首次设置。需能运行 <code>ego-browser</code> 命令并访问获准调研的商品页。登录和验证由本人处理。<a href="#ego">查看操作步骤</a></dd></div>
@@ -48,9 +49,14 @@ footer{border-top:1px solid #bcccc5}.number{margin-right:12px;color:#8b3e28;font
 python3 -m venv "$WORK/venv"
 PY="$WORK/venv/bin/python"
 "$PY" -m pip install -r requirements.txt
-"$PY" -B scripts/insights.py build examples/archive examples/plan.json "$WORK/report"
-printf '%s\n' "$WORK/report/深度竞品分析.html"</pre>
-<p>预期得到 HTML、Excel 和核验摘要。页面应显示 9 条搜索样本、3 款商品和 14 / 15 条评价。报告可查看 6 个规格及 9 张图。若输出路径已经存在，改用空闲的新路径。出现快照不一致时，请核对归档与分析稿是否成对，勿改写摘要。</p>
+"$PY" -B scripts/insights.py build examples/archive examples/plan.json "$WORK/report" --roles
+printf '%s\n' "$WORK/report/"*.html</pre>
+<p>预期得到综合、运营、视觉三份 HTML、一份 Excel 和核验摘要。页面应显示 9 条搜索样本、3 款商品和 14 / 15 条评价。报告可查看 6 个规格及 9 张图。若输出路径已经存在，改用空闲的新路径。出现快照不一致时，请核对归档与分析稿是否成对，勿改写摘要。</p>
+<h3 id="roles">从同一条反馈做两个决定</h3>
+<p>在运营稿核对 B003 与 B005。放几张薄纸容易拿，放入厚夹却可能挡手。运营先确认是否主推双层，并给出改选两只平铺盘的条件。在视觉稿点开 B-D02 查看侧面尺寸。总高无法证明手指能伸进去，摄影要补下层的取放动作。</p>
+<p>两份岗位报告都能单独离线打开。点击编号查证据，按 Esc 关闭。示例各款只有一张主图，后续图位保留缺口。去掉 <code>--roles</code> 可只生成综合报告、底表及核验文件。按需打印 PDF 时只打印综合报告。</p>
+<p><strong>使用自己的归档</strong>　请按本目录的 SKILL.md，在新副本复核同批材料，补写运营和视觉判断并生成双岗位 HTML。保留原始归档，不重新采集。请把结果保存在仓库外。</p>
+<p>Codex 负责分析，脚本校验并排版。提示缺少 roles 时，按<a href="references/roles.md">岗位分析说明</a>在新稿填入判读、镜头和待核条件。只核价或查进度时不生成报告。</p>
 <p>普通表格可先核对来源。重建完整报告需要商品归档和对应分析稿，单独一张表缺少这些证据。使用自己的商品数据前，先检查图文授权及原始选项。</p>
 </section>
 <section id="install"><h2><span class="number">03</span>选择是否安装到 Codex</h2>
@@ -91,7 +97,7 @@ python3 -B scripts/ego.py probe</pre>
 <li>演示脚本本地读取 JSON 和示意图，无需网站凭据，不带遥测。通过 Codex 提问时，输入和所读资料可能发送到模型服务。在线工作还涉及商品站点和图片服务，各自的权限与费用另行确认。</li>
 <li>归档默认位于用户主目录的“电商工作流”下，另可用 <code>--base</code> 指定私有位置。把真实数据、导出、登录资料和缓存保留在仓库外。报告内嵌图片和评价，转发前再次检查授权与隐私。</li>
 <li>遇到验证或请求被拒立即停。不要在命令、表格或反馈中放入密码、Cookie 或令牌。如已泄露，先向服务方撤销或轮换。</li>
-<li>本地预览尚无公开支持渠道。反馈只需系统、Python 和依赖版本及脱敏报错。不要附账号、订单、用户目录、原始评论或截图中的个人信息。</li>
+<li>请通过<a href="https://github.com/denggui-ai/ecommerce-competitor-research">项目仓库</a>核对版本与来源。反馈只需系统、Python 和依赖版本及脱敏报错。不要附账号、订单、用户目录、原始评论或截图中的个人信息。</li>
 </ul></section>
 </main>
 <footer><span>ecommerce-competitor-research　·　MIT</span><a href="#top">返回顶部 ↑</a></footer></body>

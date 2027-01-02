@@ -1,5 +1,6 @@
 {
   "version": "1.7",
+  "roles": true,
   "patch": "2.0.5",
   "snapshot": "292628e102bf6d6103d3e3646b08e8574da8f13c9551099324d729ca5d2480d9",
   "market": 9,
@@ -23,7 +24,9 @@
   "changes": 0,
   "checkpoint": {},
   "files": {
-    "深度竞品分析.html": "1f938ad89d54c53eda2ad8083c771673adc84849a693ffa42e77f94fdec0bcf3",
-    "分析底表.xlsx": "6aa396268cdf9ce9d9010952ddfc38ebc5a23a47346a13637c51d5e68be5e05b"
+    "深度竞品分析.html": "e34cb1c8fa163ec3725c3c4cb8d9f50eed753354f8dcade9d123a646f0be612e",
+    "分析底表.xlsx": "2f3056245955072993c94aeba01125cd606335631935239a5aea3c30899f543b",
+    "电商运营视角竞品调研报告.html": "9b69ed07eabddbbec7fcc0c6fe7e08f79b70dfeb0f5c1f1622a8b862679d4560",
+    "视觉设计师视角竞品调研报告.html": "7a5f3eb4b8ca4060c59e2835e9862d82851f64d65cf62b7974535a9a1378a5b5"
   }
 }

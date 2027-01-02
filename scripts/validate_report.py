@@ -73,6 +73,9 @@ def verify(root):
     stats = read(root / "核验.json")
     docs, tools = additions(stats)
     expected = [HTML, BOOK, *docs, *tools]
+    if stats.get("roles"):
+        from roles import NAMES, reports
+        expected.extend(NAMES)
     check(set(expected) == set(stats["files"]), "交付文件清单错误")
     for name in expected:
         file = root / name
@@ -117,6 +120,9 @@ def verify(root):
             check((root / name).read_text() == texts[name], "执行文件与分析稿不一致")
     check(heights == {k: v["height"] for k, v in d["items"].items()}, "详情占比不符")
     check(tags == [r["tags"] for r in d["reviews"]], "主题不符")
+    if stats.get("roles"):
+        for name, content in reports(d).items():
+            check((root / name).read_text(encoding="utf-8") == content, name + " 与同批分析稿不符")
     expected_stats = {**summary(d), "files": stats["files"]}
     pdf = root / "深度竞品分析.pdf"
     if "print" in stats:

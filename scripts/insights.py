@@ -43,6 +43,7 @@ def summary(d):
     good = [r for r in rows if not r["exclude"]]
     return dict(
         version=d["version"],
+        **({"roles": True} if d.get("roles") else {}),
         **({"extras": d["extras"]} if "extras" in d else {}),
         **({"patch": d.get("patch", "2.0.1")} if "factDigest" in d else {}),
         snapshot=d["snapshot"],
@@ -256,10 +257,12 @@ def export_table(path, d):
             sheets(tab, d)
 
 
-def build(source, notes, target, extras=None):
+def build(source, notes, target, extras=None, roles=False):
     from validate_report import verify
 
     plan = read(notes)
+    if not roles:
+        plan.pop("roles", None)
     if not extras:
         for key in ("decision", "launch", "operations"):
             plan.pop(key, None)
@@ -271,6 +274,11 @@ def build(source, notes, target, extras=None):
         check(not plan["themes"] and not plan["voices"], "无有效评价，请清空主题和摘录")
         d["plan"] = without_reviews(plan)
     docs, tools = additions(d)
+    readings = {}
+    if roles:
+        from roles import reports
+        d["roles"] = True
+        readings = reports(d)
     target = target.resolve()
     check(
         not target.exists() and not target.is_relative_to(source.resolve()), "用资料目录以外的新目录输出"
@@ -298,9 +306,11 @@ def build(source, notes, target, extras=None):
             for name in docs:
                 (folder / name).write_text(texts[name], encoding="utf-8")
             make_tools(d, folder, tools)
+        for name, content in readings.items():
+            (folder / name).write_text(content, encoding="utf-8")
         stats = summary(d)
         stats["files"] = {
-            n: digest((folder / n).read_bytes()) for n in (HTML, BOOK, *docs, *tools)
+            n: digest((folder / n).read_bytes()) for n in (HTML, BOOK, *docs, *tools, *readings)
         }
         (folder / "核验.json").write_text(json.dumps(stats, ensure_ascii=False, indent=2))
         verify(folder)
@@ -341,6 +351,7 @@ if __name__ == "__main__":
         for key in keys.split():
             sub.add_argument(key, type=Path)
         if command in ("init", "build"):
+            sub.add_argument("--roles", action="store_true", help="同时生成电商运营和视觉设计师的独立报告，需先复核岗位判断")
             sub.add_argument("--extras", choices=("product", "business", "all"),
                              help="仅按需附加新品开发、经营复盘或全套协作文件")
     args = parser.parse_args()
@@ -361,6 +372,9 @@ if __name__ == "__main__":
         base = archive(args.source)
         if args.action == "init":
             plan = seed(base)
+            if args.roles:
+                from roles import blank as role_notes
+                plan["roles"] = role_notes(plan)
         else:
             previous = read(args.previous)
             if previous.get("snapshot") != base["snapshot"]:
@@ -384,7 +398,7 @@ if __name__ == "__main__":
         print(args.plan)
     else:
         result = (
-            build(args.source, args.plan, args.target, args.extras)
+            build(args.source, args.plan, args.target, args.extras, args.roles)
             if args.action == "build" else bundle(args.target)
         )
         print(json.dumps(result, ensure_ascii=False))
