@@ -6,7 +6,7 @@ from html import escape
 from pathlib import Path
 from string import Template
 
-from insight_data import REF, KINDS, check, rows
+from insight_data import REF, KINDS, check, check_refs, rows
 
 NAMES = ("电商运营视角竞品调研报告.html", "视觉设计师视角竞品调研报告.html")
 TEMPLATE = Path(__file__).resolve().parents[1] / "assets" / "roles.html"
@@ -19,9 +19,78 @@ def blank(plan):
                 selling=[], directions=[], cross=[], shots=[], terms=[], titleTake="", joint=[], scan=[])
 
 
+def blank_briefing():
+    return dict(
+        cover="", lead="", caption="", facts="", handoff="",
+        decision=[[name, "", ""] for name in ("机会", "风险", "投入条件")],
+        priceTitle="", priceRows=[], priceRead="", priceEdge="", opsTake="",
+        buyTitle="", buyLead="", choices=[], accept=[], buyOut="",
+        copyTitle="", copyLead="", example="", variant="", exampleCheck="", copyRows=[], copyOut="",
+        proofTitle="", proofImages=[], visualNote="",
+    )
+
+
+def check_briefing(p, evidence, usable):
+    b = p.get("briefing")
+    check(isinstance(b, dict), "五岗位报告需补写 briefing，请按 references/roles.md 在副本填稿")
+    check(isinstance(p.get("headline"), str) and p["headline"].strip(), "缺少 headline")
+    template = blank_briefing()
+    for name, value in template.items():
+        if isinstance(value, str):
+            check(isinstance(b.get(name), str) and b[name].strip(), "请补充 briefing." + name)
+    for name, width in (("decision", 3), ("choices", 3), ("accept", 4), ("copyRows", 4)):
+        rows(b.get(name), width, "briefing." + name)
+    check([r[0] for r in b["decision"]] == [r[0] for r in template["decision"]],
+          "briefing.decision 请依次写机会、风险、投入条件")
+    rows(b.get("proofImages"), 2, "briefing.proofImages", 0)
+    for key, _ in b["proofImages"]:
+        check(key in usable, "briefing.proofImages 需使用纳入的原图 " + key)
+    check(not p["hero"] or p["hero"] in usable, "封面图不能使用排除项")
+    check_refs([p["headline"], p["roles"], b], evidence)
+
+
+def price_grid(d, table):
+    """Read amounts from the same archive. Never subtract a search price from an option price."""
+    p, skus = d["plan"], d["skus"]
+    pairs = {frozenset((a, b)) for _, a, b, _, _ in p["pairs"] if skus[a]["basis"] == "选中价"}
+    group = p["briefing"].get("priceRows")
+    rows(group, 3, "briefing.priceRows", int(bool(pairs)))
+    if not group:
+        return '<p class="fine">缺少可比选中价，不计算差额。</p>'
+    search = group[0][1].startswith("#")
+    check(not search or len(group) >= 2, "briefing.priceRows 比较搜索展示与选中价时请列出基准和对照")
+    first = group[0][2]
+    headings = ["对照项", "搜索展示", "选中价", "较 " + first] if search else ["对照项", "左项", "右项", "右减左"]
+    values = []
+    for label, left, right in group:
+        base = first if search else left
+        check(all(k in skus and skus[k]["basis"] == "选中价" for k in (base, right)),
+              "briefing.priceRows 需引用已核选中规格")
+        if search:
+            card = d["items"][skus[right]["k"]]["card"]
+            check(card and left == "#" + str(card["n"]) and card["price"] is not None,
+                  "briefing.priceRows 搜索卡与选中规格不匹配")
+            amount = card["price"]
+        else:
+            amount = skus[left]["amount"]
+        anchor = search and not values
+        check(anchor or frozenset((base, right)) in pairs, "briefing.priceRows 请先在 pairs 说明对照条件")
+        price = skus[right]["amount"]
+        gap = Decimal(str(price)) - Decimal(str(skus[base]["amount"]))
+        values.append([label, f"@{left} {amount:.2f}", f"@{right} {price:.2f}",
+                       "基准" if anchor else f"{gap:+.2f}".replace("-", "−")])
+    if not search:
+        for column in (1, 2):
+            brands = {skus[row[column]]["k"] for row in group}
+            if len(brands) == 1:
+                k = brands.pop()
+                headings[column] = k + " · " + p["brands"][k]["name"]
+    return table(headings, values)
+
+
 def check_notes(plan):
     extra = plan.get("roles")
-    check(isinstance(extra, dict), "双岗位报告需要先补写 roles，见 references/roles.md。普通报告无需此参数")
+    check(isinstance(extra, dict), "岗位报告需要先补写 roles，见 references/roles.md。普通报告无需此参数")
     required = blank(plan)
     for field in ("products", "slots"):
         check(isinstance(extra.get(field), dict) and set(extra[field]) == set(required[field]),
@@ -58,7 +127,7 @@ def reports(d):
     evidence.update(reviews)
     evidence.update({k: s for k, s in skus.items() if s["basis"] != "排除"})
     evidence.update(cards)
-    unified = d.get("roles") == "integrated"
+    unified = d.get("roles") in ("integrated", "five")
     cited = {}
     pictures = set()
 
@@ -171,7 +240,13 @@ def reports(d):
     bands = Counter(c["band"] or "未分组" for c in cards.values())
     ordered = list(dict.fromkeys([*d["bands"], *bands]))
     names = [k + " " + brands[k]["name"] for k in ids]
-    market_chart = joint = scan = ""
+    market_chart = joint = scan = comparison = ""
+    if d.get("roles") == "five":
+        check_briefing(p, evidence, usable)
+        b = p["briefing"]
+        comparison = ('<div class="parallel"><div><h3>' + prose(b["priceTitle"]) +
+                      '</h3><small>单位为元　·　当时页面价格，未结算</small>' + price_grid(d, table) +
+                      '</div><div>' + para(b["priceRead"]) + para(b["priceEdge"]) + '</div></div>')
     if unified:
         market_chart, joint = research(d, prose)
         matrix = roles.get("scan", [])
@@ -185,7 +260,7 @@ def reports(d):
          table("竞品|搜索展示价|购买任务|对标用途|说服路径与局限",
                [(name, card(k), brands[k]["segment"], brands[k]["role"], roles["products"][k][0])
                 for k, name in zip(ids, names)]) + para(p["comparison"])),
-        ("产品差异与 SKU 价格梯度", table(["对照维度"] + names,
+        ("产品差异与 SKU 价格梯度", comparison + table(["对照维度"] + names,
          [[axis] + [brands[k]["features"][i] for k in ids] for i, axis in enumerate(p["axes"])]) +
          para(p["priceNote"]) + table("商品|编号|选中规格|当时选中价",
          [(brands[s["k"]]["name"], "@" + s["key"], s["label"], money(s["amount"])) for s in selected], literal=(2,)) +

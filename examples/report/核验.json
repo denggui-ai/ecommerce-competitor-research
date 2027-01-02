@@ -1,6 +1,6 @@
 {
   "version": "1.7",
-  "roles": "integrated",
+  "roles": "five",
   "patch": "2.0.5",
   "snapshot": "292628e102bf6d6103d3e3646b08e8574da8f13c9551099324d729ca5d2480d9",
   "market": 9,
@@ -24,7 +24,7 @@
   "changes": 0,
   "checkpoint": {},
   "files": {
-    "深度竞品分析.html": "56851b9f3167a7b89e870b1c40483fbbcb016618ddcec57691926f48a45a5aef",
-    "分析底表.xlsx": "d48ffbbd2bc9440496341c93d57fb4cd68098f6fc7f77880be1426da349f6563"
+    "深度竞品分析.html": "44b9fdf59df141e100ff853d3ba7b240a5aca2c0e4e295e9a56c336fe69e892b",
+    "分析底表.xlsx": "64b12d995c180e90d63107e3361992b09874b3eb497f48e0aff3451705087aed"
   }
 }

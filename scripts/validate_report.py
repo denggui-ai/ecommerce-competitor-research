@@ -120,7 +120,9 @@ def verify(root):
             check((root / name).read_text() == texts[name], "执行文件与分析稿不一致")
     check(heights == {k: v["height"] for k, v in d["items"].items()}, "详情占比不符")
     check(tags == [r["tags"] for r in d["reviews"]], "主题不符")
-    if stats.get("roles") == "integrated":
+    check(stats.get("roles") in (None, True, "integrated", "five") and
+          stats.get("roles") == d.get("roles"), "岗位报告版式与清单不符")
+    if stats.get("roles") in ("integrated", "five"):
         from insights import render_html
         check((root / HTML).read_text() == render_html(d), "统一报告与同批分析稿不符")
     elif stats.get("roles") is True:

@@ -269,13 +269,17 @@ def render_html(d):
             for name in ("decision", "workbench", "operations", "exchange")
         ))
     body = (ASSETS / "insights.html").read_text()
-    if d.get("roles") == "integrated":
+    edition = d.get("roles")
+    if edition in ("integrated", "five"):
         from roles import reports
         css += "\n" + (ASSETS / "reading.css").read_text()
-        js += "\n" + (ASSETS / "reading.js").read_text()
+        # Keep the previous edition byte-for-byte reproducible for archived manifests.
+        if edition == "five":
+            css += "\n" + (ASSETS / "five.css").read_text()
+        js += "\n" + (ASSETS / ("five.js" if edition == "five" else "reading.js")).read_text()
     body = body.replace("/*style*/", css).replace("/*script*/", js)
     body = body.replace("<!--title-->", escape(d["plan"]["category"] + " · 竞品研究 V2.0.5"))
-    if d.get("roles") == "integrated":
+    if edition in ("integrated", "five"):
         body = body.replace("<body>", '<body class="edition" data-view="overview">' + reports(d), 1)
     return body.replace("<!--data-->", pack(d), 1)
 
@@ -286,6 +290,7 @@ def build(source, notes, target, extras=None, roles=False):
     plan = read(notes)
     if not roles:
         plan.pop("roles", None)
+        plan.pop("briefing", None)
     if not extras:
         for key in ("decision", "launch", "operations"):
             plan.pop(key, None)
@@ -298,7 +303,7 @@ def build(source, notes, target, extras=None, roles=False):
         d["plan"] = without_reviews(plan)
     docs, tools = additions(d)
     if roles:
-        d["roles"] = "integrated"
+        d["roles"] = "five"
     target = target.resolve()
     check(
         not target.exists() and not target.is_relative_to(source.resolve()), "用资料目录以外的新目录输出"
@@ -357,7 +362,7 @@ if __name__ == "__main__":
         for key in keys.split():
             sub.add_argument(key, type=Path)
         if command in ("init", "build"):
-            sub.add_argument("--roles", action="store_true", help="在同一份离线 HTML 中整合总览、运营、视觉与证据，需先复核岗位判断")
+            sub.add_argument("--roles", action="store_true", help="完整报告，含负责人、运营、视觉、开发采购、文案、证据与研究全文。先按 references/roles.md 填稿")
             sub.add_argument("--extras", choices=("product", "business", "all"),
                              help="仅按需附加新品开发、经营复盘或全套协作文件")
     args = parser.parse_args()
@@ -379,9 +384,10 @@ if __name__ == "__main__":
         if args.action == "init":
             plan = seed(base)
             if args.roles:
-                from roles import blank as role_notes
+                from roles import blank as role_notes, blank_briefing
                 plan.setdefault("headline", "")
                 plan["roles"] = role_notes(plan)
+                plan["briefing"] = blank_briefing()
         else:
             previous = read(args.previous)
             if previous.get("snapshot") != base["snapshot"]:
