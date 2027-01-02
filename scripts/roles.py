@@ -1,4 +1,4 @@
-"""Two optional standalone readings of one checked analysis. No network or model calls."""
+"""Integrated readings of one checked analysis. Also verifies legacy split reports. No network or model calls."""
 
 from collections import Counter
 from decimal import Decimal
@@ -16,7 +16,7 @@ def blank(plan):
     brands = plan["brands"]
     slots = sorted({ref[2:] for b in brands.values() for ref in b["main"]})
     return dict(products={k: ["", ""] for k in brands}, slots={s: "" for s in slots},
-                selling=[], directions=[], cross=[], shots=[])
+                selling=[], directions=[], cross=[], shots=[], terms=[], titleTake="", joint=[], scan=[])
 
 
 def check_notes(plan):
@@ -58,7 +58,7 @@ def reports(d):
     evidence.update(reviews)
     evidence.update({k: s for k, s in skus.items() if s["basis"] != "排除"})
     evidence.update(cards)
-    template = Template(TEMPLATE.read_text(encoding="utf-8"))
+    unified = d.get("roles") == "integrated"
     cited = {}
     pictures = set()
 
@@ -92,8 +92,12 @@ def reports(d):
             name = escape(k + "  " + brands[k]["name"])
             if key in usable:
                 img = usable[key]
-                pictures.add(key)
-                pic = (f'<button class="pic" data-ref="{key}" aria-label="放大 {key}">'
+                if unified:
+                    pic = (f'<button class="pic" data-img="{key}" aria-label="放大 {key}">'
+                           f'<img data-src="{key}" alt="{key} {name}" width="{img["w"]}" height="{img["h"]}" loading="lazy"></button>')
+                else:
+                    pictures.add(key)
+                    pic = (f'<button class="pic" data-ref="{key}" aria-label="放大 {key}">'
                        f'<img src="{escape(img["src"])}" alt="{key} {name}" loading="lazy"></button>')
             else:
                 pic = '<p class="missing">该图位未归档</p>'
@@ -122,8 +126,14 @@ def reports(d):
     def page(title, lead, sections):
         nav, content = [], []
         for n, (heading, body) in enumerate(sections, 1):
-            nav.append(f'<a href="#s{n}">{n:02} {heading}</a>')
-            content.append(f'<section id="s{n}"><h2>{n:02}　{heading}</h2>{body}</section>')
+            key = (("op" if title == NAMES[0] else "vi") if unified else "s") + str(n)
+            nav.append(f'<a href="#{key}">{n:02} {heading}</a>')
+            content.append(f'<section id="{key}"><h2>{n:02}　{heading}</h2>{body}</section>')
+        if unified:
+            view = "ops" if title == NAMES[0] else "visual"
+            return (f'<article id="{view}" hidden><nav aria-label="{title[:4]}目录">' +
+                    "".join(nav) + '</nav><div class="chapters">' + "".join(content) + '</div></article>')
+        template = Template(TEMPLATE.read_text(encoding="utf-8"))
         context = escape(p["channel"] + "　·　" + p["period"])
         stats = (f'{len(cards)} 个搜索样本　/　{len(ids)} 款商品　/　{len(selected)} 组选中价　/　'
                  f'{len(reviews)} 条纳入评价（原始 {len(d["reviews"])} 条）')
@@ -161,11 +171,17 @@ def reports(d):
     bands = Counter(c["band"] or "未分组" for c in cards.values())
     ordered = list(dict.fromkeys([*d["bands"], *bands]))
     names = [k + " " + brands[k]["name"] for k in ids]
+    market_chart = joint = scan = ""
+    if unified:
+        market_chart, joint = research(d, prose)
+        matrix = roles.get("scan", [])
+        rows(matrix, len(ids) + 1, "roles.scan", int(any(k.endswith("-M01") for k in usable)))
+        scan = para(p["mainNote"]) + table(["观察项"] + names, matrix)
     ops = page(NAMES[0], p["hypothesis"], [
         ("经营判断与成立条件", table("要做的决定|判断与依据", p["decisions"]) +
          table("方向|适用人群|产品与价格参照|投入重点|改选条件", p["strategies"])),
-        ("搜索供给与竞争位置", para(p["market"]) +
-         table("搜索价格带|样本数|占搜索样本", [(b, bands[b], f"{bands[b]/len(cards):.1%}") for b in ordered if bands[b]], literal=(0,)) +
+        ("搜索供给与竞争位置", market_chart + para(p["market"]) +
+         ("" if market_chart else table("搜索价格带|样本数|占搜索样本", [(b, bands[b], f"{bands[b]/len(cards):.1%}") for b in ordered if bands[b]], literal=(0,))) +
          table("竞品|搜索展示价|购买任务|对标用途|说服路径与局限",
                [(name, card(k), brands[k]["segment"], brands[k]["role"], roles["products"][k][0])
                 for k, name in zip(ids, names)]) + para(p["comparison"])),
@@ -175,7 +191,7 @@ def reports(d):
          [(brands[s["k"]]["name"], "@" + s["key"], s["label"], money(s["amount"])) for s in selected], literal=(2,)) +
          ("" if selected else para("本批没有已核选中价。不能从搜索价推定可买到的配置。")) +
          table("比较任务|口径|左项|右项|右减左（元）|改变了什么", match_rows())),
-        ("购买动机与顾虑", para(p["reviewNote"]) +
+        ("购买动机与顾虑", joint + para(p["reviewNote"]) +
          table(["主题（可重叠）"] + [f"{k} · {counts[k]} 条" for k in ids] + ["合计"],
                [r + [sum(r[1:])] for r in themes]) +
          table("场景|评价|买家规格|原话摘录", quote_rows(), literal=(2, 3)) +
@@ -210,7 +226,7 @@ def reports(d):
                       gallery("关键详情", anchors))
     visual = page(NAMES[1], p["mainNote"], [
         ("首图横向比较", (strip("M01") if "M01" in slots else para("没有归档首图，不用后续图位代替。")) +
-         para("点击图片查看原图。缩略识别与构图属于视觉判断，不能据此推定点击率。")),
+         scan + para("点击图片查看原图。缩略识别与构图属于视觉判断，不能据此推定点击率。")),
         ("同一图位怎么讲卖点", "".join(strip(s) for s in slots if s != "M01") or
          para("本批缺少后续图位，无法比较第二张及以后的表达。")),
         ("逐款连读主图", table("商品|主图信息顺序、节奏与取舍",
@@ -226,4 +242,74 @@ def reports(d):
         ("我方详情叙事", table("买家问题|建议画面|需要的证据", p["story"]) +
           para("以上拍摄方案需核实自家样品、规格和素材授权。示意图无法代替产品测试。"))
     ])
+    if unified:
+        return '<div id="reading"><noscript>请在启用 JavaScript 的浏览器中打开这份离线报告。</noscript>' + ops + visual + '</div>'
     return dict(zip(NAMES, (ops, visual)))
+
+
+def research(d, prose):
+    """Count on this snapshot. Every clickable number carries the actual matching IDs."""
+    plan = d["plan"]
+    r = plan["roles"]
+    cards = d["cards"]
+    reviews = [x for x in d["reviews"] if not x["exclude"]]
+    market = overlap = ""
+
+    def count(found, caption):
+        if not found:
+            return '<span class="zero">0</span>'
+        ids = " ".join(x["key"] if "key" in x else "#" + str(x["n"]) for x in found)
+        return (f'<button data-sample="{ids}" aria-label="{escape(caption)} · {len(found)} 条">'
+                f'{len(found)}</button>')
+
+    if any((x["title"] or "").strip() for x in cards):
+        terms = r.get("terms")
+        check(isinstance(terms, list) and terms and
+              all(isinstance(t, str) and t.strip() == t and t for t in terms) and
+              len(set(t.casefold() for t in terms)) == len(terms),
+              "请按本品类补充 roles.terms 不重复的搜索标题原词，见 references/roles.md")
+        check(isinstance(r.get("titleTake"), str) and r["titleTake"].strip(),
+              "请补充 roles.titleTake，说明标题竞争、可买配置与局限")
+        by_band = {b: [] for b in d["bands"]}
+        for x in cards:
+            by_band.setdefault(x["band"] or "未分组", []).append(x)
+        pair = len(terms) > 1
+        headings = ["展示价（元）", "搜索卡"] + ([f"{terms[0]} ＋ {terms[1]}"] if pair else []) + terms
+        market = ('<div class="scroll" tabindex="0"><table class="supply"><thead><tr>' +
+                  ''.join('<th scope="col">' + escape(x) + '</th>' for x in headings) +
+                  '</tr></thead><tbody>')
+        for band, group in by_band.items():
+            if not group:
+                continue
+            def hits(words):
+                return [x for x in group if all(t.casefold() in (x["title"] or "").casefold() for t in words)]
+            pct = 100 * len(group) / len(cards)
+            market += (f'<tr><td>{escape(band)}</td><td>{count(group, band)}'
+                       f'<meter min="0" max="100" value="{pct:.2f}"></meter> {pct:.1f}%</td>')
+            if pair:
+                market += '<td>' + count(hits(terms[:2]), band + ' · ' + headings[2]) + '</td>'
+            for t in terms:
+                market += '<td>' + count(hits([t]), band + ' · ' + t) + '</td>'
+            market += '</tr>'
+        market += ('</tbody></table></div><p class="fine">横滑查看各卖点，点数字查搜索卡。按标题包含原词计数，不区分大小写。'
+                   '同一卡可命中多列，展示价不代表具体配置成交价。</p>'
+                   '<p class="take">' + prose(r["titleTake"]) + '</p>')
+    else:
+        market = '<p class="fine">本批缺少可比搜索标题，不能判断各价位的卖点分布。</p>'
+
+    if reviews and len(plan["themes"]) >= 2:
+        pairs = r.get("joint", [])
+        rows(pairs, 3, "roles.joint（主题一、主题二、判断与适用范围，见 references/roles.md）")
+        for left, right, note in pairs:
+            check(left != right and {left, right} <= plan["themes"].keys(), "roles.joint 需引用两个不同的本批主题")
+            a = [x for x in reviews if left in x["tags"]]
+            b = [x for x in reviews if right in x["tags"]]
+            both = [x for x in a if right in x["tags"]]
+            overlap += ('<div class="overlap"><div>' + count(a, left) + escape(left) + '</div><div>' +
+                        count(b, right) + escape(right) + '</div><div>' + count(both, left + '与' + right) +
+                        '同条提及</div><p>' + prose(note) + '</p></div>')
+        overlap += (f'<p class="fine">按 {len(reviews)} 条纳入评价计算，正文与追评合并为一条。'
+                    '点数字看原话。共同提及不等于同时购买的理由，未提及也不能推定没有需求。</p>')
+    else:
+        overlap = '<p class="fine">本批有效评价或可对照主题不足，不做需求交叉推断。</p>'
+    return market, overlap

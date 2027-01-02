@@ -1,4 +1,4 @@
 interface:
   display_name: "电商竞品调研与分析 V2.0.5"
-  short_description: "淘宝天猫竞品调研、规格核价与评价分析，可分别交付运营和视觉设计师报告"
-  default_prompt: "使用 $ecommerce-competitor-research 调研淘宝竞品，先查本地证据和暂停状态，比较同规格价格、图文和评价，给出选款结论、风险和可追溯报告。仅在明确要求时附开发或经营工具。"
+  short_description: "淘宝天猫竞品调研、规格核价与评价分析，一份离线报告切换运营、视觉与证据"
+  default_prompt: "使用 $ecommerce-competitor-research 调研淘宝竞品，先查本地证据和暂停状态，比较同规格价格、图文和评价，给出选款结论、风险和可追溯的统一 HTML 报告。仅在明确要求时附开发或经营工具。"
